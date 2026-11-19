@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { resources } from "@/lib/resources";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const navItems = [
   { href: "/", label: "Overview"},
@@ -20,16 +21,21 @@ export default function AdminSidebar() {
     `flex items-center gap-3 px-5 py-2 text-sm ${
       active
         ? "bg-yellow-400/10 text-yellow-400 border-l-2 border-yellow-400 font-medium"
-        : "text-zinc-400 hover:text-white hover:bg-zinc-900"
+        : "text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-zinc-900"
     }`;
 
   return (
-    <aside className="w-60 min-h-screen bg-zinc-950 border-r border-zinc-800 flex flex-col">
-      <div className="flex items-center gap-2 px-5 py-5 border-b border-zinc-800">
-        <div className="w-8 h-8 rounded bg-yellow-400 flex items-center justify-center font-bold text-black">
-          H
+    <aside className="w-60 min-h-screen bg-zinc-100 border-r border-zinc-300 flex flex-col dark:bg-zinc-950 dark:border-zinc-800">
+      <div className="flex items-center justify-between gap-2 px-4 py-4 border-b border-zinc-300 dark:border-zinc-800">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded bg-yellow-400 flex items-center justify-center font-bold text-black">
+            H
+          </div>
+          <span className="font-semibold text-zinc-900 dark:text-white">Humor Admin</span>
         </div>
-        <span className="font-semibold text-white">Humor Admin</span>
+      </div>
+      <div className="px-4 py-3 border-b border-zinc-300 dark:border-zinc-800">
+        <ThemeToggle />
       </div>
 
       <nav className="flex-1 py-4">
@@ -41,7 +47,7 @@ export default function AdminSidebar() {
 
         {groups.map((group) => (
           <div key={group} className="mt-5">
-            <p className="px-5 mb-1 text-xs uppercase tracking-wide text-zinc-600">{group}</p>
+            <p className="px-5 mb-1 text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-600">{group}</p>
             {resources
               .filter((r) => r.group === group)
               .map((r) => {

@@ -19,11 +19,11 @@ export default function LoginForm() {
   };
 
   return (
-    <main className="min-h-screen bg-black flex items-center justify-center">
-      <div className="bg-zinc-900 border border-zinc-700 rounded-lg p-8 w-full max-w-sm">
+    <main className="min-h-screen bg-white flex items-center justify-center dark:bg-black">
+      <div className="bg-zinc-100 border border-zinc-300 rounded-lg p-8 w-full max-w-sm dark:bg-zinc-900 dark:border-zinc-700">
         <button
           onClick={handleLogin}
-          className="w-full py-3 bg-zinc-800 hover:bg-zinc-700 text-white font-medium rounded border border-zinc-600"
+          className="w-full py-3 bg-zinc-200 hover:bg-zinc-300 text-zinc-900 font-medium rounded border border-zinc-300 dark:bg-zinc-800 dark:hover:bg-zinc-700 dark:text-white dark:border-zinc-600"
         >
           Log in with Google
         </button>

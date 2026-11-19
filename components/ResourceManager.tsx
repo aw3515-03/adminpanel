@@ -132,7 +132,7 @@ export default function ResourceManager({ resource, rows }: { resource: Resource
   const modalFields = fields.filter((f) => !isNew || !f.readOnly);
 
   return (
-    <main className="p-8 text-white">
+    <main className="p-8">
       <div className="flex items-center justify-between mb-2">
         <h1 className="text-2xl font-bold text-yellow-400">{resource.title}</h1>
         {resource.canCreate && (
@@ -152,13 +152,13 @@ export default function ResourceManager({ resource, rows }: { resource: Resource
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search..."
-        className="w-full max-w-md mb-6 bg-zinc-900 border border-zinc-700 rounded px-3 py-2 text-sm"
+        className="w-full max-w-md mb-6 bg-white border border-zinc-300 rounded px-3 py-2 text-sm text-zinc-900 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
       />
 
-      <div className="overflow-x-auto border border-zinc-800 rounded-lg">
+      <div className="overflow-x-auto border border-zinc-300 rounded-lg dark:border-zinc-800">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-zinc-800 text-left text-zinc-400 bg-zinc-950">
+            <tr className="border-b border-zinc-300 text-left text-zinc-600 bg-zinc-100 dark:border-zinc-800 dark:text-zinc-400 dark:bg-zinc-950">
               {columns.map((f) => (
                 <th key={f.key} className="p-3 font-medium whitespace-nowrap">
                   {f.key}
@@ -171,7 +171,7 @@ export default function ResourceManager({ resource, rows }: { resource: Resource
               <tr
                 key={String(row[idColumn] ?? i)}
                 onClick={() => open(row)}
-                className="border-b border-zinc-900 hover:bg-zinc-900 cursor-pointer"
+                className="border-b border-zinc-200 hover:bg-zinc-100 cursor-pointer dark:border-zinc-900 dark:hover:bg-zinc-900"
               >
                 {columns.map((f) => (
                   <td key={f.key} className="p-3 max-w-xs truncate">
@@ -197,7 +197,7 @@ export default function ResourceManager({ resource, rows }: { resource: Resource
           onClick={close}
         >
           <div
-            className="bg-zinc-900 border border-zinc-700 rounded-lg w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6"
+            className="bg-white border border-zinc-300 rounded-lg w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 dark:bg-zinc-900 dark:border-zinc-700"
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="text-lg font-bold text-yellow-400 mb-4">
@@ -215,7 +215,7 @@ export default function ResourceManager({ resource, rows }: { resource: Resource
               {modalFields.map((f) => {
                 const disabled = f.readOnly || !editable;
                 const base =
-                  "w-full bg-zinc-950 border border-zinc-700 rounded px-3 py-2 text-sm disabled:opacity-60";
+                  "w-full bg-white border border-zinc-300 rounded px-3 py-2 text-sm text-zinc-900 disabled:opacity-60 dark:bg-zinc-950 dark:border-zinc-700 dark:text-zinc-100";
                 return (
                   <label key={f.key} className="flex flex-col gap-1 text-sm">
                     <span className="text-zinc-400">{f.key}</span>
@@ -266,7 +266,7 @@ export default function ResourceManager({ resource, rows }: { resource: Resource
               <div className="flex gap-3">
                 <button
                   onClick={close}
-                  className="px-4 py-2 rounded border border-zinc-500 text-zinc-200 hover:bg-zinc-800"
+                  className="px-4 py-2 rounded border border-zinc-300 text-zinc-700 hover:bg-zinc-100 dark:border-zinc-500 dark:text-zinc-200 dark:hover:bg-zinc-800"
                 >
                   {editable ? "Cancel" : "Close"}
                 </button>

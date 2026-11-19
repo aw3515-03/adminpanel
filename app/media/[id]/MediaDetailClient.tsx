@@ -37,10 +37,10 @@ export default function MediaDetailClient({ id }: { id: string }) {
     router.push("/media");
   };
 
-  if (!image) return <p className="p-8 text-white">Loading...</p>;
+  if (!image) return <p className="p-8">Loading...</p>;
 
   return (
-    <main className="p-8 text-white">
+    <main className="p-8">
       <h1 className="text-xl font-bold mb-4 text-yellow-400">Media Detail</h1>
       <img src={image.image_url} alt="" className="w-64 rounded mb-6" />
       <p className="text-zinc-400 mb-6">{image.description}</p>
@@ -51,7 +51,7 @@ export default function MediaDetailClient({ id }: { id: string }) {
           <input
             defaultValue={c.caption_text}
             onBlur={(e) => updateCaption(c.id, e.target.value)}
-            className="flex-1 bg-zinc-900 border border-zinc-700 rounded p-2"
+            className="flex-1 bg-white border border-zinc-300 rounded p-2 text-zinc-900 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
           />
           <button onClick={() => deleteCaption(c.id)} className="text-red-400">Delete</button>
         </div>

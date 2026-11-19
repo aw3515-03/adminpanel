@@ -18,7 +18,7 @@ export default async function VotesPage() {
     .returns<Vote[]>();
 
   return (
-    <main className="min-h-screen bg-black text-white p-8">
+    <main className="min-h-screen p-8">
       <h1 className="text-2xl font-bold mb-6 text-yellow-400">Votes</h1>
       <table className="w-full text-sm">
         <thead>
