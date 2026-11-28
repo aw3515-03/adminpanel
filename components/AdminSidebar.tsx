@@ -8,6 +8,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 const navItems = [
   { href: "/", label: "Overview"},
   { href: "/users", label: "Users"},
+  { href: "/prompt-chains", label: "Prompt Chains"},
   { href: "/media", label: "Media"},
   { href: "/votes", label: "Votes"},
 ];
@@ -49,7 +50,7 @@ export default function AdminSidebar() {
           <div key={group} className="mt-5">
             <p className="px-5 mb-1 text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-600">{group}</p>
             {resources
-              .filter((r) => r.group === group)
+              .filter((r) => r.group === group && r.slug !== "prompt-chains")
               .map((r) => {
                 const href = `/resources/${r.slug}`;
                 return (

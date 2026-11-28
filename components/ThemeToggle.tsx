@@ -40,7 +40,7 @@ export default function ThemeToggle() {
   };
 
   return (
-    <div className="flex overflow-hidden rounded border border-zinc-300 text-[11px] dark:border-zinc-700">
+    <div className="inline-flex w-fit overflow-hidden rounded border border-zinc-300 text-[11px] dark:border-zinc-700">
       {(["light", "dark", "system"] as Theme[]).map((option) => (
         <button
           key={option}
